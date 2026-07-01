@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "coordinador": {
+      "command": "python3",
+      "args": ["/RUTA/ABSOLUTA/A/coordinador-mcp/server.py"]
+    }
+  }
+}
