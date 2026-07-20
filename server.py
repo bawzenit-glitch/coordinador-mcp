@@ -42,6 +42,10 @@ from urllib.parse import urljoin, urlparse
 import httpx
 from bs4 import BeautifulSoup
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
+
+# Herramientas de solo lectura: permite ejecucion automatica y desatendida.
+RO = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 
 # --------------------------------------------------------------------------- #
 # Configuración
@@ -255,7 +259,7 @@ def _get_index(root: str, refrescar: bool = False) -> list[dict]:
 # Herramientas MCP
 # --------------------------------------------------------------------------- #
 
-@mcp.tool()
+@mcp.tool(annotations=RO)
 def listar_secciones() -> str:
     """
     Lista las categorías de "Planificación y Desarrollo" del Coordinador
@@ -289,7 +293,7 @@ def listar_secciones() -> str:
     return json.dumps({"secciones": secciones, "total": len(secciones)}, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=RO)
 def explorar(url: str) -> str:
     """
     Explora UNA página del repositorio de documentos y devuelve sus tarjetas:
@@ -327,7 +331,7 @@ def explorar(url: str) -> str:
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=RO)
 def arbol(url: str, profundidad: int = 2) -> str:
     """
     Devuelve el árbol anidado de carpetas y documentos a partir de una página,
@@ -369,7 +373,7 @@ def arbol(url: str, profundidad: int = 2) -> str:
     return json.dumps(expandir(url, profundidad), ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=RO)
 def buscar_documentos(
     consulta: str,
     seccion: Optional[str] = None,
@@ -433,7 +437,7 @@ def buscar_documentos(
     )
 
 
-@mcp.tool()
+@mcp.tool(annotations=RO)
 def leer_documento(url_pdf: str, paginas: Optional[str] = None, max_chars: int = 60000) -> str:
     """
     Descarga un PDF publicado por el Coordinador y devuelve su texto extraído.
